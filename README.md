@@ -2,9 +2,7 @@
 
 6th Dec 2026 Hackathon, Ibn e Adam IT Park
 
-MERN starter: React (Vite) + Express 5 + MongoDB (Mongoose).
-
-React (Vite) + Express 5 + MongoDB (Mongoose). One repo and one Vercel project: the frontend is served as static files and the API runs as a Vercel Function at `/api/*`.
+One repo and one Vercel project for a React (Vite) + Express 5 + MongoDB (Mongoose) app: the frontend is served as static files and the API runs as a Vercel Function at `/api/*`.
 
 ## Structure
 
