@@ -1,24 +1,24 @@
 import mongoose from 'mongoose';
 
 const providerSchema = new mongoose.Schema({
-  user:        { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
-  cnic:        { type: String, required: true, trim: true },
-  category:    { type: String, required: true, enum: [
-    'electrician', 'plumber', 'carpenter', 'painter', 'cleaner',
-    'mechanic', 'tutor', 'doctor', 'nurse', 'physiotherapist',
-    'beautician', 'tailor', 'ac-technician', 'pest-control', 'other'
-  ]},
-  experience:  { type: Number, default: 0 }, // years
-  bio:         { type: String, trim: true, maxlength: 500 },
-  documents:   [{ type: String }], // URLs to uploaded docs
-  status:      { type: String, enum: ['pending', 'verified', 'rejected'], default: 'pending' },
-  verifiedAt:  { type: Date },
-  verifiedBy:  { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  rejectionReason: { type: String },
-  rating:      { type: Number, default: 0, min: 0, max: 5 },
-  totalReviews: { type: Number, default: 0 },
-  serviceArea: [{ type: String }], // areas they serve
-  isAvailable: { type: Boolean, default: true },
+  provider_id:      { type: String, unique: true, sparse: true },
+  provider_name:    { type: String, required: true, trim: true },
+  service_id:       { type: String },
+  category:         { type: String },
+  areas_served:     [{ type: String }],
+  rating_avg:       { type: Number, default: 0, min: 0, max: 5 },
+  years_experience: { type: Number, default: 0 },
+  verified:         { type: Boolean, default: false },
+  joined_date:      { type: String },
+  user:             { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  cnic:             { type: String, trim: true },
+  bio:              { type: String, trim: true, maxlength: 500 },
+  documents:        [{ type: String }],
+  status:           { type: String, enum: ['pending', 'verified', 'rejected'], default: 'pending' },
+  verifiedAt:       { type: Date },
+  verifiedBy:       { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  rejectionReason:  { type: String },
+  isAvailable:      { type: Boolean, default: true },
 }, { timestamps: true });
 
 export default mongoose.models.Provider || mongoose.model('Provider', providerSchema);

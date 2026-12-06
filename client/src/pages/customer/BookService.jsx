@@ -42,14 +42,14 @@ export default function BookService() {
           <label className="block text-sm font-medium mb-1">Service *</label>
           <select {...register('serviceId', { required: 'Select a service' })} className="w-full px-4 py-2 border rounded-lg">
             <option value="">Choose service</option>
-            {services.map(s => <option key={s._id} value={s._id}>{s.name} - Rs. {s.basePrice}</option>)}
+            {services.map(s => <option key={s._id} value={s._id}>{s.service_name} - Rs. {s.min_price_pkr} - {s.max_price_pkr}</option>)}
           </select>
         </div>
         <div>
           <label className="block text-sm font-medium mb-1">Provider (optional)</label>
           <select {...register('providerId')} className="w-full px-4 py-2 border rounded-lg">
             <option value="">Auto-assign</option>
-            {providers.map(p => <option key={p._id} value={p.user?._id || p.user}>{p.user?.name || 'Provider'} ({p.category}) {p.status === 'verified' ? '✅' : ''}</option>)}
+            {providers.map(p => <option key={p._id} value={p._id}>{p.provider_name || 'Provider'} ({p.category}) {p.verified ? '✅' : ''} ⭐{p.rating_avg}</option>)}
           </select>
         </div>
         <div className="grid grid-cols-2 gap-4">

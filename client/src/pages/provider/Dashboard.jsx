@@ -55,13 +55,13 @@ export default function ProviderDashboard() {
             <div key={b._id} className="bg-white border rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <p className="font-medium">{b.service?.name}</p>
-                  <p className="text-sm text-gray-500">#{b.trackingNumber} • {b.customer?.name} • {b.area}</p>
-                  <p className="text-sm text-gray-500">{new Date(b.scheduledDate).toLocaleDateString()} {b.scheduledTime}</p>
+                  <p className="font-medium">{b.service?.service_name || b.service_id || 'Service'}</p>
+                  <p className="text-sm text-gray-500">#{b.trackingNumber || b.booking_id} • {b.customer_id || b.customer?.name || ''} • {b.area}</p>
+                  <p className="text-sm text-gray-500">{b.scheduled_for || (b.scheduledDate && new Date(b.scheduledDate).toLocaleDateString())} {b.scheduledTime || ''}</p>
                 </div>
                 <div className="text-right">
                   <span className={`text-xs px-2 py-1 rounded-full ${statusColor[b.status]}`}>{b.status}</span>
-                  <p className="text-sm font-bold mt-1">Rs. {b.amount}</p>
+                  <p className="text-sm font-bold mt-1">Rs. {(b.quoted_price_pkr || b.amount || 0).toLocaleString()}</p>
                 </div>
               </div>
               <div className="flex gap-2">

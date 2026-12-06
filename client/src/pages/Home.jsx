@@ -4,14 +4,18 @@ import { useAuth } from '../context/AuthContext';
 export default function Home() {
   const { user } = useAuth();
   const categories = [
+    { name: 'AC Repair', icon: '❄️', nameUrdu: 'اے سی مرمت' },
     { name: 'Electrician', icon: '⚡', nameUrdu: 'الیکٹریشن' },
     { name: 'Plumber', icon: '🔧', nameUrdu: 'پلمبر' },
-    { name: 'AC Repair', icon: '❄️', nameUrdu: 'اے سی' },
-    { name: 'Cleaning', icon: '🧹', nameUrdu: 'صفائی' },
+    { name: 'Deep Cleaning', icon: '🧹', nameUrdu: 'صفائی' },
     { name: 'Carpenter', icon: '🪚', nameUrdu: 'بڑھئی' },
-    { name: 'Doctor', icon: '🩺', nameUrdu: 'ڈاکٹر' },
-    { name: 'Tutor', icon: '📚', nameUrdu: 'ٹیوٹر' },
-    { name: 'Beautician', icon: '💅', nameUrdu: 'بیوٹیشن' },
+    { name: 'Pest Control', icon: '🐛', nameUrdu: 'کیڑے مار' },
+    { name: 'GP Consultation', icon: '🩺', nameUrdu: 'ڈاکٹر' },
+    { name: 'Lab Test at Home', icon: '🧪', nameUrdu: 'لیب ٹیسٹ' },
+    { name: 'Home Tutor', icon: '📚', nameUrdu: 'ٹیوٹر' },
+    { name: 'Quran Tutor', icon: '📖', nameUrdu: 'قرآن ٹیوٹر' },
+    { name: 'Electricity Bill', icon: '💡', nameUrdu: 'بجلی بل' },
+    { name: 'Mobile Top-up', icon: '📱', nameUrdu: 'موبائل بیلنس' },
   ];
 
   return (

@@ -12,6 +12,7 @@ import providersRouter from './routes/providers.js';
 import servicesRouter from './routes/services.js';
 import notificationsRouter from './routes/notifications.js';
 import adminRouter from './routes/admin.js';
+import reviewsRouter from './routes/reviews.js';
 
 const app = express();
 
@@ -49,6 +50,7 @@ app.use('/api/providers', providersRouter);
 app.use('/api/services', servicesRouter);
 app.use('/api/notifications', notificationsRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/reviews', reviewsRouter);
 
 // 404 for unmatched API routes
 app.use('/api', (req, res) => res.status(404).json({ error: 'Route not found' }));

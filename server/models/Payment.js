@@ -1,13 +1,18 @@
 import mongoose from 'mongoose';
 
 const paymentSchema = new mongoose.Schema({
-  booking:        { type: mongoose.Schema.Types.ObjectId, ref: 'Booking', required: true },
-  customer:       { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  amount:         { type: Number, required: true, min: 0 },
-  method:         { type: String, default: 'wallet', enum: ['wallet'] },
-  status:         { type: String, enum: ['pending', 'completed', 'refunded'], default: 'pending' },
-  idempotencyKey: { type: String, required: true, unique: true }, // prevents double charge
-  transactionId:  { type: String, unique: true },
+  payment_id:     { type: String, unique: true, sparse: true },
+  booking_id:     { type: String },
+  booking:        { type: mongoose.Schema.Types.ObjectId, ref: 'Booking' },
+  customer:       { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  method:         { type: String, default: 'Sahulat Wallet' },
+  amount_pkr:     { type: Number, default: 0 },
+  amount:         { type: Number, min: 0 },
+  paid_at:        { type: String },
+  is_flagged_fraud: { type: Boolean, default: false },
+  status:         { type: String, enum: ['pending', 'completed', 'refunded'], default: 'completed' },
+  idempotencyKey: { type: String, unique: true, sparse: true },
+  transactionId:  { type: String, unique: true, sparse: true },
   balanceBefore:  { type: Number },
   balanceAfter:   { type: Number },
 }, { timestamps: true });

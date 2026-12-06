@@ -7,34 +7,31 @@ const statusHistorySchema = new mongoose.Schema({
 }, { _id: false });
 
 const bookingSchema = new mongoose.Schema({
-  trackingNumber: { type: String, required: true, unique: true }, // SH-2026-0001
-  customer:   { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-  provider:   { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  providerProfile: { type: mongoose.Schema.Types.ObjectId, ref: 'Provider' },
-  service:    { type: mongoose.Schema.Types.ObjectId, ref: 'Service', required: true },
-  status:     { type: String, enum: [
-    'requested', 'accepted', 'on-the-way', 'in-progress', 'completed', 'cancelled'
-  ], default: 'requested' },
-  statusHistory: [statusHistorySchema],
-  scheduledDate: { type: Date, required: true },
-  scheduledTime: { type: String }, // e.g. "10:00-12:00"
-  address:    { type: String, required: true },
-  area:       { type: String, required: true },
-  city:       { type: String, default: 'Karachi' },
-  notes:      { type: String, trim: true },
-  amount:     { type: Number, required: true, min: 0 },
-  isPaid:     { type: Boolean, default: false },
-  paymentId:  { type: mongoose.Schema.Types.ObjectId, ref: 'Payment' },
-  cancelledBy: { type: String, enum: ['customer', 'provider', 'admin'] },
-  cancelReason: { type: String },
+  booking_id:     { type: String, unique: true, sparse: true },
+  trackingNumber: { type: String, unique: true, sparse: true },
+  customer_id:    { type: String },
+  provider_id:    { type: String },
+  service_id:     { type: String },
+  customer:       { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  provider:       { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  service:        { type: mongoose.Schema.Types.ObjectId, ref: 'Service' },
+  status:         { type: String, default: 'Pending' },
+  statusHistory:  [statusHistorySchema],
+  booked_at:      { type: String },
+  scheduled_for:  { type: String },
+  scheduledDate:  { type: Date },
+  scheduledTime:  { type: String },
+  area:           { type: String },
+  address:        { type: String },
+  city:           { type: String, default: 'Karachi' },
+  notes:          { type: String, trim: true },
+  quoted_price_pkr: { type: Number, default: 0 },
+  amount:         { type: Number, min: 0 },
+  channel:        { type: String },
+  isPaid:         { type: Boolean, default: false },
+  paymentId:      { type: mongoose.Schema.Types.ObjectId, ref: 'Payment' },
+  cancelledBy:    { type: String, enum: ['customer', 'provider', 'admin', null] },
+  cancelReason:   { type: String },
 }, { timestamps: true });
-
-// Auto-add initial status to history
-bookingSchema.pre('save', function(next) {
-  if (this.isNew) {
-    this.statusHistory.push({ status: 'requested', timestamp: new Date() });
-  }
-  next();
-});
 
 export default mongoose.models.Booking || mongoose.model('Booking', bookingSchema);
