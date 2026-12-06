@@ -1,83 +1,51 @@
-import { useEffect, useState } from 'react';
-import { api } from './api.js';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
+import Navbar from './components/layout/Navbar';
+import Home from './pages/Home';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import CustomerDashboard from './pages/customer/Dashboard';
+import BookService from './pages/customer/BookService';
+import BookingDetail from './pages/customer/BookingDetail';
+import ProviderDashboard from './pages/provider/Dashboard';
+import AdminDashboard from './pages/admin/Dashboard';
+import Notifications from './pages/Notifications';
+
+// Protected route component
+function ProtectedRoute({ children, roles }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="text-center py-16 text-gray-400">Loading...</div>;
+  if (!user) return <Navigate to="/login" />;
+  if (roles && !roles.includes(user.role)) return <Navigate to="/" />;
+  return children;
+}
+
+function AppRoutes() {
+  return (
+    <SocketProvider>
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/dashboard" element={<ProtectedRoute roles={['customer']}><CustomerDashboard /></ProtectedRoute>} />
+          <Route path="/book" element={<ProtectedRoute roles={['customer']}><BookService /></ProtectedRoute>} />
+          <Route path="/bookings/:id" element={<ProtectedRoute><BookingDetail /></ProtectedRoute>} />
+          <Route path="/provider" element={<ProtectedRoute roles={['provider']}><ProviderDashboard /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+        </Routes>
+      </BrowserRouter>
+    </SocketProvider>
+  );
+}
 
 export default function App() {
-  const [items, setItems] = useState([]);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  const run = async (fn) => {
-    setError('');
-    try {
-      await fn();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  useEffect(() => {
-    run(async () => setItems(await api.get('/items'))).finally(() => setLoading(false));
-  }, []);
-
-  const addItem = (e) => {
-    e.preventDefault();
-    if (!title.trim()) return;
-    run(async () => {
-      const item = await api.post('/items', { title, description });
-      setItems((prev) => [item, ...prev]);
-      setTitle('');
-      setDescription('');
-    });
-  };
-
-  const toggle = (item) =>
-    run(async () => {
-      const updated = await api.patch(`/items/${item._id}`, { done: !item.done });
-      setItems((prev) => prev.map((i) => (i._id === item._id ? updated : i)));
-    });
-
-  const remove = (id) =>
-    run(async () => {
-      await api.del(`/items/${id}`);
-      setItems((prev) => prev.filter((i) => i._id !== id));
-    });
-
   return (
-    <main className="container">
-      <h1>Hackathon App</h1>
-      <p className="muted">React + Express + MongoDB starter. Replace “items” with your idea.</p>
-
-      <form onSubmit={addItem} className="card form">
-        <input placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
-        <input placeholder="Description (optional)" value={description} onChange={(e) => setDescription(e.target.value)} />
-        <button type="submit">Add</button>
-      </form>
-
-      {error && <p className="error">{error}</p>}
-      {loading ? (
-        <p className="muted">Loading…</p>
-      ) : items.length === 0 ? (
-        <p className="muted">Nothing here yet. Add your first item.</p>
-      ) : (
-        <ul className="list">
-          {items.map((item) => (
-            <li key={item._id} className="card item">
-              <label>
-                <input type="checkbox" checked={item.done} onChange={() => toggle(item)} />
-                <span className={item.done ? 'done' : ''}>
-                  <strong>{item.title}</strong>
-                  {item.description && <small>{item.description}</small>}
-                </span>
-              </label>
-              <button className="ghost" onClick={() => remove(item._id)} aria-label={`Delete ${item.title}`}>
-                Delete
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   );
 }
