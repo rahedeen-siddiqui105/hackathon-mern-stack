@@ -1,2 +1,2 @@
-import app from '../server/app.js';
+import app from '../backend/app.js';
 export default app;

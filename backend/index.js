@@ -14,7 +14,7 @@ const io = initSocket(httpServer);
 app.set('io', io); // Make io accessible in routes via req.app.get('io')
 
 // Serve client build in production
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../frontend/dist');
 app.use(express.static(dist));
 app.get(/^\/(?!api).*/, (req, res, next) => res.sendFile(path.join(dist, 'index.html'), err => err && next()));
 
