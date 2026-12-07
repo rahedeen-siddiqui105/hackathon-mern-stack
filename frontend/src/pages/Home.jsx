@@ -38,7 +38,11 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-28">
           <div className="max-w-3xl mx-auto text-center">
             <div className="flex justify-center mb-6">
-              <Logo size="xl" light withText={false} />
+              <svg width="96" height="96" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="24" r="14" fill="#60a5fa" fillOpacity="0.95" />
+                <circle cx="30" cy="24" r="14" fill="#34d399" fillOpacity="0.9" />
+                <path d="M 22 15 A 10 10 0 0 1 22 33 A 10 10 0 0 1 22 15 Z" fill="#059669" opacity="0.5" />
+              </svg>
             </div>
 
             <h1 className="text-5xl md:text-6xl font-brand font-bold mb-3 tracking-tight">Sahulat</h1>

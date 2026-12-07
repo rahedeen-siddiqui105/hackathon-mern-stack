@@ -1,31 +1,32 @@
-export default function Logo({ size = 'md', withText = true, light = false }) {
+export default function Logo({ size = 'md', withTagline = false, light = false }) {
   const sizes = {
-    sm: { mark: 'w-7 h-7', text: 'text-lg', urdu: 'text-xs' },
-    md: { mark: 'w-9 h-9', text: 'text-xl', urdu: 'text-xs' },
-    lg: { mark: 'w-14 h-14', text: 'text-3xl', urdu: 'text-sm' },
-    xl: { mark: 'w-20 h-20', text: 'text-5xl', urdu: 'text-lg' },
+    sm: { mark: 22, text: 'text-lg', tagline: 'text-[10px]' },
+    md: { mark: 28, text: 'text-xl', tagline: 'text-[11px]' },
+    lg: { mark: 40, text: 'text-3xl', tagline: 'text-sm' },
+    xl: { mark: 64, text: 'text-5xl', tagline: 'text-base' },
   };
   const s = sizes[size];
 
   return (
     <div className="flex items-center gap-2.5">
-      <div className={`${s.mark} logo-gradient rounded-xl flex items-center justify-center shadow-md shadow-emerald-900/20 relative overflow-hidden`}>
-        <svg viewBox="0 0 24 24" className="w-2/3 h-2/3 text-white" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/>
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"></div>
+      {/* Two-circle interlocking mark */}
+      <svg width={s.mark} height={s.mark} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" className="flex-shrink-0">
+        <circle cx="18" cy="24" r="14" fill="#2563eb" fillOpacity="0.95" />
+        <circle cx="30" cy="24" r="14" fill="#10b981" fillOpacity="0.9" />
+        <path d="M 22 15 A 10 10 0 0 1 22 33 A 10 10 0 0 1 22 15 Z" fill="#0d7a56" opacity="0.6" />
+      </svg>
+
+      {/* Wordmark + optional tagline */}
+      <div className="flex items-baseline gap-2">
+        <span className={`${s.text} font-brand font-bold tracking-tight ${light ? 'text-white' : 'text-gray-900'}`}>
+          Sahulat
+        </span>
+        {withTagline && (
+          <span className={`${s.tagline} ${light ? 'text-gray-300' : 'text-gray-500'} font-normal hidden sm:inline`}>
+            one app for everyday services
+          </span>
+        )}
       </div>
-      {withText && (
-        <div className="flex flex-col leading-none">
-          <span className={`${s.text} font-brand font-bold ${light ? 'text-white' : 'text-sahulat-dark'} tracking-tight`}>
-            Sahulat
-          </span>
-          <span className={`${s.urdu} font-urdu ${light ? 'text-emerald-100' : 'text-sahulat'} mt-0.5`}>
-            سہولت
-          </span>
-        </div>
-      )}
     </div>
   );
 }

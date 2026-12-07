@@ -22,7 +22,7 @@ export default function Navbar() {
     <nav className="bg-white/90 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <Link to="/" className="transition hover:opacity-90">
-          <Logo size="md" />
+          <Logo size="md" withTagline />
         </Link>
 
         <div className="flex items-center gap-3 md:gap-5">
