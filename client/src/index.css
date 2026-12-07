@@ -1,8 +1,58 @@
 @import "tailwindcss";
 
-/* Custom Sahulat brand colors */
+/* Sahulat brand palette — Pakistani green + warm accents */
 @theme {
-  --color-sahulat: #2d9e5f;
-  --color-sahulat-dark: #1a7a42;
-  --color-sahulat-light: #e8f5ef;
+  --color-sahulat: #0d8a4f;
+  --color-sahulat-dark: #065f37;
+  --color-sahulat-light: #e6f5ec;
+  --color-sahulat-accent: #f59e0b;
+  --color-sahulat-cream: #fffaf0;
+  --font-brand: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
 }
+
+body {
+  font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #fafbf9 0%, #ffffff 100%);
+  color: #1a2332;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-urdu {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+}
+
+.font-brand {
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Subtle card hover */
+.card-hover {
+  transition: all 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -10px rgba(13, 138, 79, 0.25);
+}
+
+/* Logo mark gradient */
+.logo-gradient {
+  background: linear-gradient(135deg, #0d8a4f 0%, #065f37 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #0d8a4f 0%, #065f37 60%, #0d8a4f 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #0d8a4f 0%, #065f37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
